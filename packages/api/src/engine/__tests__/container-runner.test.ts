@@ -204,7 +204,7 @@ describe('ContainerRunner.start()', () => {
         volumeFlags.push(args[i + 1]!);
       }
     }
-    expect(volumeFlags).toContain('/host/data/users/u1/workspace:/workspace');
+    expect(volumeFlags).toContain('/host/data/users/u1/workspace:/workspace:z');
   });
 
   it('omits workspace mount when workspaceHostPath is not provided', async () => {
@@ -219,7 +219,7 @@ describe('ContainerRunner.start()', () => {
         volumeFlags.push(args[i + 1]!);
       }
     }
-    const workspaceMount = volumeFlags.find((f) => f.endsWith(':/workspace'));
+    const workspaceMount = volumeFlags.find((f) => f.includes(':/workspace'));
     expect(workspaceMount).toBeUndefined();
   });
 

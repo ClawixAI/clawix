@@ -97,7 +97,7 @@ describe.skipIf(!dockerAvailable || isCI)('ContainerRunner integration', () => {
         '--name',
         `clawix-test-${Date.now()}`,
         '-v',
-        `${tmpDir}:/workspace`,
+        `${tmpDir}:/workspace:z`,
         '--user',
         '1000:1000',
         AGENT_IMAGE,

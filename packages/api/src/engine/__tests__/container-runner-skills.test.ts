@@ -37,7 +37,7 @@ describe('buildDockerRunArgs - skill mounts', () => {
       },
     });
     expect(args).toContain('-v');
-    const builtinMountIndex = args.indexOf('/host/skills/builtin:/skills/builtin:ro');
+    const builtinMountIndex = args.indexOf('/host/skills/builtin:/skills/builtin:ro,z');
     expect(builtinMountIndex).toBeGreaterThan(-1);
   });
 
@@ -49,7 +49,7 @@ describe('buildDockerRunArgs - skill mounts', () => {
       skillMounts: { builtinHostPath: '/host/skills/builtin' },
     });
     expect(args.join(' ')).not.toContain('/skills/custom');
-    expect(args.join(' ')).toContain('/host/skills/builtin:/skills/builtin:ro');
+    expect(args.join(' ')).toContain('/host/skills/builtin:/skills/builtin:ro,z');
   });
 
   it('omits skill mounts when not provided', () => {

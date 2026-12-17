@@ -45,8 +45,14 @@ services:
     # as http://host.docker.internal:8000 (paired with MCP_INTERNAL_ALLOWLIST).
     extra_hosts:
       - 'host.docker.internal:host-gateway'
+    # Engine socket mount: engines that label containers (Kiri, SELinux Docker/Podman)
+    # deny it without this. No-op on engines that do not label.
+    security_opt:
+      - label=disable
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      # Host side is the engine socket; set DOCKER_SOCK in .env if it is not /var/run/docker.sock
+      # (Kiri: /run/kiri/docker.sock). The container side is fixed.
+      - ${DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock
       - ./data:/data
       - ./skills:/app/skills
       - ./infra/templates:/app/infra/templates:ro
@@ -131,6 +137,10 @@ services:
   web-server:
     image: node:22-slim
     container_name: clawix-web
+    # Source bind mounts: engines that label containers (Kiri, SELinux Docker/Podman)
+    # deny them without this. No-op on engines that do not label.
+    security_opt:
+      - label=disable
     working_dir: /app
     ports:
       - '3000:3000'
@@ -175,7 +185,7 @@ services:
       ALLOWLIST_FILE: /etc/clawix/python-allowlist.txt
     volumes:
       - clawix-pypi-cache:/home/devpi/server
-      - ./infra/python-allowlist/extended.txt:/etc/clawix/python-allowlist.txt:ro
+      - ./infra/python-allowlist/extended.txt:/etc/clawix/python-allowlist.txt:ro,z
     networks:
       - clawix-internal
       - clawix-python-net-egress

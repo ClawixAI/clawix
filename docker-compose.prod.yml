@@ -106,8 +106,14 @@ services:
       # docs/GETTING_STARTED.md → "Metrics & Observability".
       # METRICS_ENABLED: 'true'
       METRICS_PORT: '9091'
+    # Engine socket mount: engines that label containers (Kiri, SELinux Docker/Podman)
+    # deny it without this. No-op on engines that do not label.
+    security_opt:
+      - label=disable
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      # Host side is the engine socket; set DOCKER_SOCK in .env if it is not /var/run/docker.sock
+      # (Kiri: /run/kiri/docker.sock). The container side is fixed.
+      - ${DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock
       - ./data:/data
       - ./skills/builtin:/app/skills/builtin:ro
       - ./skills/custom:/app/skills/custom
@@ -195,7 +201,7 @@ services:
       ALLOWLIST_FILE: /etc/clawix/python-allowlist.txt
     volumes:
       - clawix-pypi-cache:/home/devpi/server
-      - ./infra/python-allowlist/${PYTHON_ALLOWLIST_TIER:-extended}.txt:/etc/clawix/python-allowlist.txt:ro
+      - ./infra/python-allowlist/${PYTHON_ALLOWLIST_TIER:-extended}.txt:/etc/clawix/python-allowlist.txt:ro,z
     networks:
       # clawix-internal: API health probe + warm-pool runner pip installs.
       # clawix-python-net-egress: ephemeral python_run_net runners reach the proxy.

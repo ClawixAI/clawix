@@ -493,14 +493,16 @@ export function buildDockerRunArgs(params: DockerRunArgsParams): string[] {
     args.push('--tmpfs', '/tmp:rw,noexec,nosuid,size=64m');
   }
 
-  // Mount the per-user workspace as /workspace (the agent's working directory)
+  // Mount the per-user workspace as /workspace (the agent's working directory).
+  // `:z` relabels the host dir for SELinux engines (Kiri, SELinux Docker/Podman); it is a
+  // no-op elsewhere. Only Clawix-owned paths get it — never the user-validated mounts below.
   if (params.workspaceHostPath !== undefined) {
-    args.push('-v', `${params.workspaceHostPath}:/workspace`);
+    args.push('-v', `${params.workspaceHostPath}:/workspace:z`);
   }
 
   // Mount skill directories (trusted system mounts, not validated through mount-security)
   if (params.skillMounts !== undefined) {
-    args.push('-v', `${params.skillMounts.builtinHostPath}:/skills/builtin:ro`);
+    args.push('-v', `${params.skillMounts.builtinHostPath}:/skills/builtin:ro,z`);
   }
 
   for (const mount of validatedMounts) {
