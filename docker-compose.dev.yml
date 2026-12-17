@@ -56,6 +56,7 @@ services:
       - ./data:/data
       - ./skills:/app/skills
       - ./infra/templates:/app/infra/templates:ro
+      - ./infra/python-allowlist:/app/infra/python-allowlist:ro
       - ./packages/api/src:/app/packages/api/src
       - ./packages/api/prisma:/app/packages/api/prisma
       - ./packages/api/prisma.config.ts:/app/packages/api/prisma.config.ts
