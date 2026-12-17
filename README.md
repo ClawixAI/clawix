@@ -129,6 +129,7 @@ Pluggable tools with approval workflows. Bundle built-in skills, create custom o
 - [Docker](https://docs.docker.com/get-docker/) (for agent containers, PostgreSQL, and Redis)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (user-friendly platform for container management)
 - [Docker Compose](https://docs.docker.com/compose/install/) (included in Docker Desktop)
+- Optional on Linux: [Kiri](https://github.com/libracoder/kiri) as the container engine instead of Docker Engine ([setup guide](docs/GET_STARTED.md#using-kiri-as-the-container-engine))
 
 > **Self-hosting in production?** Skip ahead to [Production Deployment](#production-deployment-first-run) — the installer handles `.env` generation, image builds, and bootstrap for you. The steps below are for local development.
 

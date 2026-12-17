@@ -432,7 +432,7 @@ Open design questions: per-user vs per-org server configs, credential storage (r
 
 - `postgres` — `postgres:16-alpine` on host port `5433`.
 - `redis` — `redis:7-alpine`, appendonly + LRU, 256 MB cap.
-- `api-server` — `node:22-slim` with source bind-mounts for hot-reload; runs `pnpm` via corepack. Mounts `/var/run/docker.sock` so the API can spawn agent containers. Bind-mounts `./data`, `./skills`, `./infra/templates`.
+- `api-server` — `node:22-slim` with source bind-mounts for hot-reload; runs `pnpm` via corepack. Mounts the engine socket (`DOCKER_SOCK`, default `/var/run/docker.sock`) so the API can spawn agent containers. Bind-mounts `./data`, `./skills`, `./infra/templates`, `./infra/python-allowlist`.
 - `web` — Next.js dev server (see compose file).
 
 ### 13.2 Production (`docker-compose.prod.yml`)
@@ -441,6 +441,8 @@ Open design questions: per-user vs per-org server configs, credential storage (r
 - API stage 2: `node:22-slim` + `docker.io` + `openssl`; Prisma CLI global; `entrypoint.sh` runs migrations; health check `GET /health` with 60 s start period.
 - Redis cap raised to 512 MB; persistent volumes for Postgres and Redis.
 - Required secrets: `POSTGRES_USER`, `POSTGRES_PASSWORD`, `JWT_SECRET`, `PROVIDER_ENCRYPTION_KEY`, `CLAWIX_HOST_DATA_DIR`, `CLAWIX_HOST_SKILLS_DIR`.
+
+The container engine is Docker or Kiri; both compose files work on either. The API service mounts `${DOCKER_SOCK:-/var/run/docker.sock}`. See [GET_STARTED.md](./GET_STARTED.md#using-kiri-as-the-container-engine).
 
 ### 13.3 Topology
 
@@ -452,7 +454,7 @@ flowchart TB
     TG --> A
     A --> PG[(Postgres)]
     A --> RD[(Redis)]
-    A -- docker.sock --> D[Docker daemon]
+    A -- docker.sock --> D[Container engine<br/>Docker or Kiri]
     D --> AG1[clawix-agent pool]
     A -- bind mount --> FS[./data / ./skills]
     AG1 -- bind mount --> FS

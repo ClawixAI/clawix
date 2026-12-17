@@ -131,5 +131,7 @@ Structured logs (`pino`) record every tool call, LLM invocation, and container l
 - Restrict the host mount allowlist to directories you are comfortable exposing to a potentially-compromised container; prefer `allowReadWrite: false`.
 - Enable Docker user-namespace remapping on the host for an additional UID isolation layer.
 - Do not mount the Docker socket into anything other than the API container.
+- The API container runs with `security_opt: label=disable` so it can reach the engine socket on engines that label containers (Kiri; SELinux-enabled Docker/Podman are expected to behave the same, untested). It is not SELinux-confined; it already holds root-equivalent access through that socket. In the development compose file, `web-server` is also unlabelled so it can read the source mounts.
+- On Kiri, membership of the `kiri` group or socket access granted by `kiri host-access` is root-equivalent, and the engine that runs agent code runs as root. Kiri is pre-release software.
 - Front the API with TLS termination; HSTS is enforced but only protects HTTPS listeners.
 - Back up the encryption key separately from the database — losing it makes stored secrets unrecoverable.

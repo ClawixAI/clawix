@@ -29,6 +29,7 @@ Clawix lets you securely run AI-powered agents in isolated containers, coordinat
 - [pnpm 9+](https://pnpm.io/installation) (`npm install -g pnpm`)
 - [Docker](https://docs.docker.com/get-docker/) + Docker Compose
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (user-friendly platform for container management)
+- Optional on Linux: [Kiri](https://github.com/libracoder/kiri) as the container engine instead of Docker Engine (see [Using Kiri](#using-kiri-as-the-container-engine))
 
 ### Installation
 
@@ -146,6 +147,89 @@ pnpm run install:clawix
 ```
 
 > Without `--full`, host data is preserved. The installer detects existing `.env` and reuses your previous settings.
+
+## Using Kiri as the container engine
+
+Clawix runs on Docker or on [Kiri](https://github.com/libracoder/kiri), a Docker-API-compatible container engine. Docker remains fully supported. Clawix uses whatever engine the `docker` command points at, so you still need the `docker` CLI and Compose plugin.
+
+**Tested:** Kiri 0.3.3 on Fedora 45 (SELinux Enforcing), with the Docker CE CLI installed alongside. `node scripts/update.mjs` works on Kiri; a first install with `pnpm run install:clawix` on Kiri has not been tested. macOS and Windows have not been tested with Clawix. Kiri is pre-release software.
+
+### Set up
+
+1. Install Kiri by following its [install guide](https://docs.runkiri.com/install/). Download the package and verify its checksum rather than piping a script into a shell.
+2. Give your user access to the engine socket. This access is **root-equivalent**.
+
+   ```bash
+   sudo kiri host-access $USER
+   ```
+
+3. Point the `docker` CLI at Kiri:
+
+   ```bash
+   docker context create kiri --docker host=unix:///run/kiri/docker.sock
+   docker context use kiri
+   ```
+
+4. Tell Compose which socket to mount into the API container. Kiri does not provide `/var/run/docker.sock`. Add this to `.env`:
+
+   ```bash
+   DOCKER_SOCK=/run/kiri/docker.sock
+   ```
+
+   The installer does not detect this yet. On a first install, run `export DOCKER_SOCK=/run/kiri/docker.sock` in the shell before running it, then add the line to the `.env` it creates.
+
+### Switching an existing installation from Docker
+
+> **Your data does not move with you.** Each engine keeps its own images and volumes, so Clawix starts with an empty database on Kiri. The data stays on Docker. Back up PostgreSQL (`pg_dump`) while Docker is still running if you need it on Kiri.
+
+Do steps 1 to 3 of [Set up](#set-up) first. Then stop the Clawix stack on Docker, stop Docker so both engines do not compete for the same ports, set `DOCKER_SOCK`, and rebuild:
+
+```bash
+docker context use default
+docker compose -f docker-compose.prod.yml down        # or docker-compose.dev.yml
+sudo systemctl disable --now docker.socket docker.service
+docker context use kiri
+echo 'DOCKER_SOCK=/run/kiri/docker.sock' >> .env      # skip if already there
+node scripts/update.mjs
+```
+
+To go back to Docker:
+
+```bash
+docker compose -f docker-compose.prod.yml down        # or docker-compose.dev.yml
+sudo systemctl enable --now docker.socket docker.service
+docker context use default
+# remove the DOCKER_SOCK line from .env
+node scripts/update.mjs
+```
+
+Data written while on Kiri stays on Kiri.
+
+### SELinux
+
+On an SELinux system, Kiri restricts what containers can read from the host. Docker or Podman with SELinux labelling turned on should behave the same, but this has not been tested. The compose files and the agent runner already handle Clawix's own mounts. **Extra host paths that you allow agents to mount are never relabelled automatically**; label them yourself:
+
+```bash
+sudo semanage fcontext -a -t container_file_t '/path/to/your/directory(/.*)?'
+sudo restorecon -R /path/to/your/directory
+```
+
+`chcon -Rt container_file_t /path/to/your/directory` also works, but a system relabel undoes it.
+
+### Known issues
+
+- One `docker compose up --build` on Kiri failed with `http: server gave HTTP response to HTTPS client` while loading a built image. Running it again worked.
+- `ausearch` may show `iptables-nft` denials on `kiri-init`. Container networking worked despite them.
+
+### Measured difference
+
+One Fedora 45 host (8 CPUs, 31 GiB), Docker CE 29.10.2 vs Kiri 0.3.3. Your results will differ. The start figure has no workspace mounted; relabelling a 20,000-file workspace on Kiri added roughly 50 ms per start.
+
+| Measure                                    | Docker | Kiri  |
+| ------------------------------------------ | ------ | ----- |
+| Engine memory (PSS), stack + 5 agents      | 389 MB | 21 MB |
+| Agent container start (`run --rm`, median) | 146 ms | 26 ms |
+| `exec` (median)                            | 60 ms  | 15 ms |
 
 ## Architecture
 
