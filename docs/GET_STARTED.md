@@ -1,12 +1,11 @@
 # Clawix
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen)](package.json)
-[![TypeScript](https://img.shields.io/badge/typescript-5.7-blue)](package.json)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen)](../package.json)
+[![TypeScript](https://img.shields.io/badge/typescript-5.7-blue)](../package.json)
 
-**Enterprise-grade, self-hosted multi-agent AI orchestration platform.**
+**Self-hosted multi-agent AI orchestration platform**
 
-Clawix lets you securely run AI-powered agents in isolated containers, coordinate swarms of specialized agents for complex tasks, and maintain full governance with token tracking and audit logs. Built for organizations that need auditable, scalable AI deployments across multiple channels.
+Clawix is a self-hosted platform for coordinating AI agents. Teams can assign roles, set usage budgets and review activity logs. [Explore a sample workflow](https://clawix.asia/explore/) before you install.
 
 ## Key Features
 
@@ -18,7 +17,7 @@ Clawix lets you securely run AI-powered agents in isolated containers, coordinat
 - **Memory System** - Persistent, scoped memory (private, group, org-wide) with write-back
 - **Skills Framework** - Pluggable tools with approval workflows
 - **Governance** - Token budgets, audit logs, RBAC, rate limiting
-- **Self-Hosted** - Full control over your data and infrastructure
+- **Self-hosting** — Run Clawix on infrastructure you manage. Review your provider settings to understand where model requests go.
 
 ## Quick Start
 
@@ -26,7 +25,7 @@ Clawix lets you securely run AI-powered agents in isolated containers, coordinat
 
 - [Git](https://git-scm.com/)
 - [Node.js 20+](https://nodejs.org/)
-- [pnpm 9+](https://pnpm.io/installation) (`npm install -g pnpm`)
+- [pnpm 9+](https://pnpm.io/installation) (the repository pins pnpm 10.32.1)
 - [Docker](https://docs.docker.com/get-docker/) + Docker Compose
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (user-friendly platform for container management)
 
@@ -34,7 +33,7 @@ Clawix lets you securely run AI-powered agents in isolated containers, coordinat
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/jasonli0226/clawix.git
+git clone https://github.com/ClawixAI/clawix.git
 cd clawix
 
 # 2. Prepare your environment file
@@ -223,7 +222,7 @@ skills/
   skill-creator/     # Skill for creating new skills
 ```
 
-Custom skills can be added at runtime. See [docs/SKILLS.md](docs/SKILLS.md) for details.
+Custom skills can be added at runtime. See [the skills guide](SKILLS.md) for details.
 
 ### Encrypting Secrets
 
@@ -275,10 +274,10 @@ pnpm run db:studio      # Open Prisma Studio
 
 ## Documentation
 
-- [Architecture Overview](architecture.md)
-- [Implementation Plan](docs/implementation-plan/README.md)
-- [Getting Started](docs/GETTING_STARTED_TG_TEST.md)
-- [Governance](docs/GOVERNANCE.md)
+- [Technical specification and architecture](SPEC.md)
+- [Configuration reference](CONFIG.md)
+- [Governance and audit logs](GOVERNANCE.md)
+- [All documentation](README.md)
 
 ## Project Structure
 
@@ -294,7 +293,7 @@ clawix/
 ├── infra/
 │   └── docker/       # Dockerfiles (api, web, agent)
 ├── scripts/          # install.mjs, update.mjs, encrypt-secret.mjs
-├── docs/             # Architecture, governance, implementation plan
+├── docs/             # Architecture, governance and configuration
 └── data/             # Persistent volumes (workspaces, Postgres, Redis)
 ```
 
@@ -321,7 +320,7 @@ We welcome contributions! Please see our contributing guidelines:
 
 ## Security
 
-If you discover a security vulnerability, please open a [GitHub Security Advisory](https://github.com/jasonli0226/clawix/security/advisories/new) instead of using the public issue tracker.
+If you suspect a vulnerability, keep the details private. Check the [Clawix security page](https://github.com/ClawixAI/clawix/security) for reporting instructions. If no private channel is listed, ask the maintainers for one without sharing technical details. Never post sensitive information in a public issue.
 
 Security best practices:
 
@@ -342,7 +341,7 @@ Security best practices:
 - [ ] Multi-region deployment support
 - [ ] Advanced token optimization
 
-See [docs/implementation-plan/README.md](docs/implementation-plan/README.md) for the full phased build plan.
+See the [project roadmap](../README.md#roadmap) for planned work.
 
 ## Acknowledgments
 
@@ -353,7 +352,7 @@ Clawix is inspired by and builds upon ideas from:
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+See the [project license section](../README.md#license).
 
 ---
 
