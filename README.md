@@ -3,10 +3,9 @@
   <p align="center">
     <strong>Self-hosted multi-agent AI orchestration platform</strong>
     <br />
-    Run AI agent swarms in isolated containers. Full governance. Zero vendor lock-in.
+    Clawix is a self-hosted platform for coordinating AI agents. Teams can assign roles, set usage budgets and review activity logs.
   </p>
   <p align="center">
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License"></a>
     <a href="https://github.com/ClawixAI/clawix/stargazers"><img src="https://img.shields.io/github/stars/ClawixAI/clawix?style=flat-square" alt="Stars"></a>
     <a href="https://github.com/ClawixAI/clawix/issues"><img src="https://img.shields.io/github/issues/ClawixAI/clawix?style=flat-square" alt="Issues"></a>
     <a href="https://github.com/ClawixAI/clawix/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square" alt="PRs Welcome"></a>
@@ -19,13 +18,11 @@
 
 ## Why Clawix?
 
-Most AI agent frameworks are either **toys** (single-process, no isolation, no audit trail) or **walled gardens** (cloud-only, per-seat pricing, your data on someone else's servers).
+Clawix is owned by AIbyML SG Pte Ltd. [Explore a sample workflow](https://clawix.asia/explore/) or [start the installation](#quick-start).
 
-Clawix sits in between: **production-grade orchestration you own entirely.**
-
-- **Every agent runs in its own Docker container** -- no agent can read another's files, exhaust your host's memory, or escape its sandbox.
-- **Plug in any LLM** -- Claude, GPT, DeepSeek, and Gemini today, with Azure and OpenRouter coming soon. Any OpenAI-compatible endpoint (Ollama, vLLM, etc.) works now via the custom provider.
-- **Built for teams** -- RBAC, token budgets, audit logs, and scoped memory mean you can hand agents to your whole org without losing sleep.
+- **Isolated execution** — Run agents in separate Docker containers and configure resource limits for each workload.
+- **Model choice** — Choose a [supported provider](docs/PROVIDERS.md) or configure an OpenAI-compatible endpoint.
+- **Team controls** — Use role-based access and scoped memory to manage who can do what.
 - **Reach users where they are** -- Telegram, WhatsApp, Slack, and a built-in web dashboard. One agent, many channels.
 
 > Think of it as "Kubernetes for AI agents" -- container isolation, resource limits, health checks, and warm pools, but purpose-built for LLM workloads.
@@ -71,7 +68,7 @@ Pluggable tools with approval workflows. Bundle built-in skills, create custom o
 
 ### And also...
 
-- **Governance & Compliance** -- Token budgets per user/group, immutable audit logs, structured logging (Pino), Prometheus metrics
+- **Governance and monitoring** — Set monthly token budgets, review audit logs and monitor Prometheus metrics. See the [governance guide](docs/GOVERNANCE.md) for available controls and planned features.
 - **Multi-Channel Delivery** -- reach users across messaging platforms and web (see table below)
 - **Per-User Workspaces** -- Persistent directories that survive container teardown, with quota enforcement
 - **Encrypted Secrets** -- Provider API keys stored with AES-256-GCM; encryption key never leaves your server
@@ -125,7 +122,7 @@ Pluggable tools with approval workflows. Bundle built-in skills, create custom o
 
 - [Git](https://git-scm.com/)
 - [Node.js 20+](https://nodejs.org/)
-- [pnpm 9+](https://pnpm.io/installation) (`npm install -g pnpm`)
+- [pnpm 9+](https://pnpm.io/installation) (the repository pins pnpm 10.32.1)
 - [Docker](https://docs.docker.com/get-docker/) (for agent containers, PostgreSQL, and Redis)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (user-friendly platform for container management)
 - [Docker Compose](https://docs.docker.com/compose/install/) (included in Docker Desktop)
@@ -458,7 +455,7 @@ git push origin feature/your-feature
 
 ## Security
 
-If you discover a security vulnerability, please report it responsibly via [GitHub Security Advisories](https://github.com/ClawixAI/clawix/security/advisories) instead of using the public issue tracker.
+If you suspect a vulnerability, keep the details private. Check the [Clawix security page](https://github.com/ClawixAI/clawix/security) for reporting instructions. If no private channel is listed, ask the maintainers for one without sharing technical details. Never post sensitive information in a public issue.
 
 ---
 
@@ -473,7 +470,7 @@ Clawix builds on ideas from:
 
 ## License
 
-MIT -- see [LICENSE](LICENSE) for details.
+This project identifies its license as MIT. The repository does not currently include a standalone license file.
 
 ---
 

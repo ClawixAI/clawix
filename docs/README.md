@@ -1,6 +1,8 @@
 # Clawix Documentation
 
-Clawix is an open-source, self-hosted multi-agent AI orchestration platform for a single organization. It lets you securely run Claude- and OpenAI-powered agents in isolated containers, coordinate agent swarms, and govern usage with token tracking and audit logs.
+Clawix is a self-hosted platform for coordinating AI agents. Teams can assign roles, set usage budgets and review activity logs.
+
+Clawix is owned by AIbyML SG Pte Ltd. [Explore Clawix](https://clawix.asia/explore/) or [read the installation guide](GET_STARTED.md).
 
 ---
 
