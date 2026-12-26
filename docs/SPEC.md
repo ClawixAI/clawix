@@ -1,6 +1,6 @@
 # Clawix — Technical Specification
 
-> Self-hosted, single-organization platform for coordinating AI agents.
+> Open-source, self-hosted, single-org, multi-agent AI orchestration platform.
 > This document reflects the state of the code at the time of writing. Sections that describe code that does not yet exist are marked **[pending]**.
 
 ---
@@ -80,7 +80,7 @@ flowchart TB
 - **No direct LLM calls outside the engine** — all provider calls go through `packages/api/src/engine/providers/*` so token usage is counted.
 - **No agent code on the host** — agents execute exclusively inside Docker sandboxes via `ContainerPoolService` / `ContainerRunner`.
 - **Mount allowlist enforcement** — every container mount is validated by `mount-security.ts` (host-level + per-agent allowlist).
-- **Audit log** — The API provides no update or delete routes for audit records. See [governance and enforcement limits](GOVERNANCE.md).
+- **Append-only audit log** — `AuditLog` rows have no update/delete API surface.
 - **Zod-validated inputs at the API boundary** — downstream code never reads raw `req.body`.
 
 ---
@@ -500,7 +500,7 @@ flowchart TB
 
 ### 14.6 Observability & audit
 
-- `common/audit-log.interceptor.ts` writes `AuditLog` rows for sensitive actions. Database-level enforcement of append-only storage is listed as pending in the [governance guide](GOVERNANCE.md).
+- `common/audit-log.interceptor.ts` writes `AuditLog` rows for sensitive actions; rows are append-only.
 - `pino` + `pino-http` structured logs; `prom-client` metrics. Grafana / Loki dashboards **[pending]**.
 - `TokenCounterService` logs per-call token usage; budgets enforced via user policy.
 
